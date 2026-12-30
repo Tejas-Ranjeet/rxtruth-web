@@ -11,13 +11,17 @@ export default function AuthPage({ initialMode = 'signup', onBack }) {
 
   const handleSubmit = (e, mode) => {
     e.preventDefault();
-    if (mode === 'signup') {
-      setSubmittedMsg(
-        `Account created for ${formState.name || formState.email}! Welcome to RxTruth.`
-      );
-    } else {
-      setSubmittedMsg(`Signed in as ${formState.email}. Redirecting to RxTruth...`);
-    }
+    const displayUser =
+      (mode === 'signup' ? formState.name : '') || formState.email || 'RxTruth Member';
+    localStorage.setItem('rxtruth_user', displayUser);
+    setSubmittedMsg(
+      mode === 'signup'
+        ? `Account created for ${displayUser}! Opening RxTruth Workspace...`
+        : `Signed in as ${displayUser}. Opening RxTruth Workspace...`
+    );
+    setTimeout(() => {
+      window.location.href = '/workspace/app.html';
+    }, 450);
   };
 
   return (

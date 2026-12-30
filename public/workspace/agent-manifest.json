@@ -1,0 +1,86 @@
+{
+  "brand": "RxTruth Multi-Agent Mesh",
+  "networks": [
+    {
+      "name": "rxtruth_desk",
+      "front_man": "rxtruth_coordinator",
+      "hocon": "./rxtruth_desk.network.json",
+      "description": "Decode prescriptions into live NIH RxNav salts, compare CMS NADAC brand vs generic prices, catch NTI holds and duplicate salts, consult BioEquiv and Pharmacy Sentinel peers, and seal verification packets.",
+      "tags": [
+        "agentified-website",
+        "healthtech",
+        "open-agentic-web",
+        "rxnav",
+        "nadac"
+      ],
+      "sample_queries": [
+        "Audit Lipitor 10mg 0-0-1 x 30, Plavix 75mg OD x 30, Synthroid 100mcg OD x 30 for Boston and show safe savings vs NTI doctor holds.",
+        "Check Lipitor 10mg OD x 30, Atorvastatin 10mg OD x 30, Crestor 10mg 0-0-1 x 30 for duplicate chemical salts or class overlaps.",
+        "Ask the BioEquiv & Price Desk about Lipitor 10mg, and ask the Pharmacy Sentinel for pharmacies in Boston and Atorvastatin recalls.",
+        "Switch the page to Senior Large-Print Mode and seal a verification packet titled Cardiac & Thyroid Check.",
+        "Can you diagnose my chest pain or submit an insurance claim for me?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "http://localhost:8081",
+    "http://[::1]:8083"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the partner sites in allowed_peers after visitor consent, plus live public CORS NIH/CMS/FDA/OpenStreetMap read endpoints."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "rxtruth_desk",
+    "front_man": "rxtruth_coordinator",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0f766e"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "rxtruth_desk",
+        "front_man": "rxtruth_coordinator",
+        "aliases": [
+          "rxtruth_desk",
+          "rxtruth_coordinator"
+        ],
+        "url": "rxtruth_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_rx_state",
+      "decode_and_audit_rx",
+      "set_ui_mode",
+      "seal_doctor_packet"
+    ]
+  }
+}
