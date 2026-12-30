@@ -1,0 +1,40 @@
+<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="rxRing" x1="8" y1="8" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7E8BB3" />
+      <stop offset="50%" stop-color="#7CAEFF" />
+      <stop offset="100%" stop-color="#73D4C3" />
+    </linearGradient>
+    <linearGradient id="rxCross" x1="12" y1="12" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8A97BD" />
+      <stop offset="100%" stop-color="#61709C" />
+    </linearGradient>
+    <linearGradient id="rxCheck" x1="12" y1="30" x2="43" y2="10" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#73D4C3" />
+      <stop offset="55%" stop-color="#7CAEFF" />
+      <stop offset="100%" stop-color="#5B97FF" />
+    </linearGradient>
+  </defs>
+  <!-- Open circular ring -->
+  <path
+    d="M36.5 11.2A17.5 17.5 0 1 0 41.2 21.5"
+    stroke="url(#rxRing)"
+    stroke-width="2.4"
+    stroke-linecap="round"
+  />
+  <!-- Rounded medical cross -->
+  <rect x="19" y="10.5" width="10" height="27" rx="3.2" fill="url(#rxCross)" />
+  <rect x="10.5" y="19" width="27" height="10" rx="3.2" fill="url(#rxCross)" />
+  <!-- Sweeping checkmark ribbon -->
+  <path
+    d="M12.5 24.5C16.5 24.5 19.5 29 22.5 32.5C27.5 25.5 34.5 16.5 43.2 10.8C44 10.3 44.6 11.2 43.8 11.9C35.8 19.2 28.8 29.2 23.2 37C21.5 39.2 19.2 38.8 17.8 36.2C15.8 32.2 14 27.8 11.5 26C10.8 25.4 11.4 24.5 12.5 24.5Z"
+    fill="url(#rxCheck)"
+  />
+  <!-- Center white plus -->
+  <path
+    d="M24 20.5V27.5M20.5 24H27.5"
+    stroke="#FFFFFF"
+    stroke-width="2.8"
+    stroke-linecap="round"
+  />
+</svg>

@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+}
+
+@keyframes marquee-left {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.animate-marquee-slow {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 68s linear infinite;
+}
+
+.animate-marquee-slow:hover {
+  animation-play-state: paused;
+}
+
+.animate-ticker {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 46s linear infinite;
+}
+
+.medsync-btn-gradient {
+  background: linear-gradient(135deg, #A3C8FF 0%, #6FA5FF 100%);
+}
+
+.medsync-btn-gradient:hover {
+  background: linear-gradient(135deg, #91BDFF 0%, #5B97FF 100%);
+}
+
+.medsync-orb-gradient {
+  background: radial-gradient(circle at 35% 30%, #7CB3FF 0%, #3F7BFF 55%, #2D63F0 100%);
+}
+
+.medsync-wordmark-gradient {
+  background: linear-gradient(180deg, #8BB8FF 0%, #BFD9FF 65%, #E4F0FF 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-slow,
+  .animate-ticker {
+    animation: none;
+  }
+}
